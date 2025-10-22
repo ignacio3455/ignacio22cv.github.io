@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ignacio Martínez — Currículum (prueba)</title>
+  <style>
+    :root {
+      --bg: #07090c;
+      --card: #0f1720;
+      --muted: #98a0b3;
+      --accent: #007BFF;
+      --accent-2: #0a6cff;
+      --glass: rgba(255, 255, 255, 0.04);
+      --radius: 14px;
+      --max-width: 1100px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg), #051020 120%);
+      color: #e6eef8; padding: 28px;
+    }
+    .cv-container { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 320px 1fr; gap: 28px; }
+    .cv-side { background: linear-gradient(180deg, var(--card), #0b1220); border-radius: var(--radius); padding: 22px; box-shadow: 0 12px 30px rgba(2,6,23,0.6); }
+    .photo-wrap { width: 120px; height: 120px; border-radius: 999px; overflow: hidden; margin: 0 auto 12px; border: 4px solid rgba(255,255,255,0.03); }
+    .photo-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+    .name { text-align:center; font-size:20px; color:#fff; margin:8px 0 2px; }
+    .role { text-align:center; color:var(--muted); font-size:13px; margin:0 0 16px; }
+    .card { background:var(--glass); padding:12px; border-radius:10px; margin-bottom:14px; color:#d8e6ff; font-size:14px; }
+    .card-title { font-size:13px; color:var(--accent); border-bottom:1px dashed rgba(255,255,255,0.03); padding-bottom:6px; margin-bottom:8px; }
+
+    .skill { margin: 9px 0; display:flex; align-items:center; gap:12px; }
+    .skill .label { width: 40%; font-size:13px; color:#d6e9ff; }
+    .bar-wrap { width: 60%; display:flex; align-items:center; gap:8px; }
+    .bar { flex:1; background: rgba(255,255,255,0.08); height: 12px; border-radius:999px; overflow:hidden; position:relative; }
+    .progress {
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius:999px;
+      box-shadow: 0 4px 18px rgba(10,110,255,0.3);
+      transition: width 1.2s cubic-bezier(.2,.9,.3,1);
+    }
+    .pct { min-width:36px; text-align:right; font-size:12px; color: var(--muted); }
+
+    .actions { display:flex; gap:12px; margin-top:20px; }
+    .btn { padding:10px 16px; border-radius:8px; background:var(--accent); color:white; border:none; cursor:pointer; }
+    .btn-outline { background:transparent; border:1px solid var(--accent); color:var(--accent); }
+
+    #debugStatus { margin-top:10px; font-size:13px; color:#ffd; background: rgba(255,255,255,0.02); padding:8px; border-radius:8px; display:none; }
+  </style>
+</head>
+<body>
+  <main class="cv-container" id="cv">
+    <aside class="cv-side">
+      <div class="photo-wrap">
+        <img src="perfil.jpg" alt="Foto de Ignacio Martínez" onerror="this.style.display='none'"/>
+      </div>
+
+      <h1 class="name">Ignacio Alfonso Martínez Ortíz</h1>
+      <p class="role">Estudiante Ingeniería Informática — INACAP (8° semestre)</p>
+
+      <div class="contact card">
+        <h2 class="card-title">Contacto</h2>
+        <ul>
+          <li><strong>Teléfono:</strong> +56 9 3147 5463</li>
+          <li><strong>Recado:</strong> +56 9 9825 3847</li>
+          <li><strong>Email:</strong> ignaciomartinez2003@gmail.com</li>
+          <li><strong>Dirección:</strong> Los Rosales 8732, Renca, Santiago</li>
+          <li><strong>RUT:</strong> 21.228.175-1</li>
+          <li><strong>Nacimiento:</strong> 03/02/2003</li>
+          <li><strong>Nacionalidad:</strong> Chilena</li>
+        </ul>
+      </div>
+            <div class="availability card">
+        <h2 class="card-title">Disponibilidad</h2>
+        <p>Disponibilidad inmediata 
+           Part-time
+           Full-time</p>
+      </div>
+    </aside>
+
+    <section class="cv-main">
+      <header class="main-header">
+        <h2>Perfil Profesional</h2>
+        <p>
+          Estudiante de Ingeniería Informática en INACAP — Sede Renca, cursando el octavo semestre y en etapa final de la carrera. 
+          Con sólida formación en desarrollo web, bases de datos y automatización de procesos. 
+          Certificado por Fundación FORGE en programación, con enfoque práctico y orientado a resultados. 
+          Busco incorporarme a un equipo donde pueda aplicar mis conocimientos, seguir aprendiendo y 
+          aportar soluciones tecnológicas eficientes.
+        </p>
+      </header>
+
+      <div class="card work-experience">
+        <h2 class="card-title">Experiencia Laboral</h2>
+
+        <article class="job">
+          <h3>Trabajador Asistente a Clientes — Casaideas</h3>
+          <p class="meta">Santiago, Chile — 2023–2025</p>
+          <ul>
+            <li>Atención directa a clientes y apoyo en procesos de venta y reposición de productos.</li>
+            <li>Manejo de caja, control de stock y presentación de productos en sala.</li>
+            <li>Resolución de consultas con orientación al cliente y trabajo en equipo.</li>
+          </ul>
+        </article>
+
+        <article class="job">
+          <h3>Operario — Transportes Delgado LTDA.</h3>
+          <p class="meta">Bodega B08, Renca, Santiago — 2022 (temporada)</p>
+          <ul>
+            <li>Manipulación y preparación de cargas para despacho.</li>
+            <li>Trabajo en equipo en línea de bodega y control básico de calidad.</li>
+            <li>Aprendizaje de procesos logísticos y atención a instrucciones operativas.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="card education">
+        <h2 class="card-title">Formación Académica</h2>
+
+        <article>
+          <h3>Ingeniería Informática — INACAP (Sede Renca)</h3>
+          <p class="meta">Cursando 8° semestre — 2022–2025</p>
+          <p>Estudios con énfasis en programación, redes y bases de datos.</p>
+        </article>
+
+        <article>
+          <h3>Colegio San José de Renca</h3>
+          <p class="meta">Enseñanza básica y media — 2013–2020</p>
+        </article>
+
+        <article>
+          <h3>Colegio Polivalente Falcón College</h3>
+          <p class="meta">Enseñanza básica — 2009–2012</p>
+        </article>
+      </div>
+
+      <div class="card trainings">
+        <h2 class="card-title">Capacitaciones</h2>
+        <ul>
+          <li>Curso de Programación — Fundación FORGE (2021)</li>
+          <li>Curso complementario (menciones en ODT): formación en programación (2022)</li>
+          <li>Arquitectura Cloud — Primavera 2025</li>
+          <li>Desarrollador Full Stack — Primavera 2025</li>
+          <li>Desarrollo de Aplicaciones Básicas — Primavera 2025</li>
+          <li>Diseño y Gestión de Base de Datos — Primavera 2025</li>
+          <li>Diseño Ágil de Sistemas — Primavera 2025</li>
+          <li>Soporte Computacional — Primavera 2025</li>
+        </ul>
+      </div>
+
+      <div class="skills card">
+        <h2 class="card-title">Habilidades</h2>
+
+        <div class="skill">
+          <div class="label">HTML</div>
+          <div class="bar-wrap">
+            <div class="bar"><div class="progress" data-value="90" aria-valuenow="0"></div></div>
+            <div class="pct">0%</div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="label">CSS</div>
+          <div class="bar-wrap">
+            <div class="bar"><div class="progress" data-value="80" aria-valuenow="0"></div></div>
+            <div class="pct">0%</div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="label">JavaScript</div>
+          <div class="bar-wrap">
+            <div class="bar"><div class="progress" data-value="70" aria-valuenow="0"></div></div>
+            <div class="pct">0%</div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="label">Python</div>
+          <div class="bar-wrap">
+            <div class="bar"><div class="progress" data-value="85" aria-valuenow="0"></div></div>
+            <div class="pct">0%</div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="label">SQL / BDs</div>
+          <div class="bar-wrap">
+            <div class="bar"><div class="progress" data-value="90" aria-valuenow="0"></div></div>
+            <div class="pct">0%</div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="label">Git</div>
+          <div class="bar-wrap">
+            <div class="bar"><div class="progress" data-value="70" aria-valuenow="0"></div></div>
+            <div class="pct">0%</div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="label">Trabajo en equipo</div>
+          <div class="bar-wrap">
+            <div class="bar"><div class="progress" data-value="85" aria-valuenow="0"></div></div>
+            <div class="pct">0%</div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div class="label">Comunicación</div>
+          <div class="bar-wrap">
+            <div class="bar"><div class="progress" data-value="80" aria-valuenow="0"></div></div>
+            <div class="pct">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="debugStatus"></div>
+    </aside>
+
+    <section class="cv-main">
+      <header class="main-header">
+        <h2 style="color:var(--accent)">Perfil Profesional</h2>
+        <p>Estudiante de Ingeniería Informática en INACAP</p>
+      </header>
+
+      <div class="actions">
+        <button id="printBtn" class="btn">Descargar PDF</button>
+        <button id="vcardBtn" class="btn btn-outline">Descargar vCard</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function run() {
+      function init() {
+        try {
+          console.log('[CV DEBUG] Inicializando script de progreso...');
+          const debugEl = document.getElementById('debugStatus');
+          if (debugEl) { debugEl.style.display = 'block'; debugEl.textContent = 'Inicializando script...'; }
+
+          const progressNodes = Array.from(document.querySelectorAll('.progress'));
+          const pctNodes = Array.from(document.querySelectorAll('.pct'));
+
+          if (progressNodes.length === 0) {
+            console.warn('[CV DEBUG] No se encontraron elementos .progress en el DOM.');
+            if (debugEl) debugEl.textContent = 'ERROR: no se encontraron .progress';
+            return;
+          }
+
+          progressNodes.forEach((bar, i) => {
+            const raw = bar.dataset.value;
+            const value = Number(raw);
+            const valid = Number.isFinite(value) ? Math.max(0, Math.min(100, value)) : 0;
+            console.log(`[CV DEBUG] Barra ${i}: data-value="${raw}" -> ${valid}%`);
+
+            setTimeout(() => {
+              bar.style.setProperty('width', valid + '%', 'important');
+              bar.setAttribute('aria-valuenow', '' + valid);
+              const pctEl = pctNodes[i];
+              if (pctEl) pctEl.textContent = valid + '%';
+
+            },);
+          });
+
+          const printBtn = document.getElementById('printBtn');
+          if (printBtn) {
+            printBtn.addEventListener('click', () => {
+              document.querySelectorAll('.btn').forEach(b => b.style.display = 'none');
+              setTimeout(() => {
+                window.print();
+                setTimeout(() => document.querySelectorAll('.btn').forEach(b => b.style.display = ''), 200);
+              }, 200);
+            });
+          }
+
+          const vcardBtn = document.getElementById('vcardBtn');
+          if (vcardBtn) {
+            vcardBtn.addEventListener('click', () => {
+              const name = "Ignacio Alfonso Martínez Ortíz";
+              const tel = "+56931477945";
+              const email = "ignaciomartinez200322@gmail.com";
+              const adr = "Los Rosales Norte N° 8556, La Hacienda, Renca, Santiago, Chile";
+              const vcf = [
+                'BEGIN:VCARD',
+                'VERSION:3.0',
+                'FN:' + name,
+                'N:Martínez Ortíz;Ignacio Alfonso;;;',
+                'TEL;TYPE=CELL:' + tel,
+                'EMAIL:' + email,
+                'ADR;TYPE=HOME:;;' + adr,
+                'END:VCARD'
+              ].join('\r\n');
+              const blob = new Blob([vcf], { type: 'text/vcard' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url; a.download = 'Ignacio_Martinez.vcf'; document.body.appendChild(a);
+              a.click(); a.remove(); URL.revokeObjectURL(url);
+            });
+          }
+
+        } catch (err) {
+          console.error('[CV DEBUG] Error en init():', err);
+          const debugEl = document.getElementById('debugStatus');
+          if (debugEl) { debugEl.style.display = 'block'; debugEl.textContent = 'ERROR en script (ver consola)'; }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
